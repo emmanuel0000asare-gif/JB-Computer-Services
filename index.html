@@ -182,16 +182,22 @@ function drawFiles(){
     <button type="button" onclick="removeFile(${i})">✕</button></li>`).join('');
 }
 function removeFile(i){picked.splice(i,1);drawFiles()}
-$('f').onsubmit=e=>{
+$('f').onsubmit=async e=>{
 e.preventDefault();
-if(!PHONE){$('msg').textContent='Online orders aren’t connected yet. Please visit the shop.';return}
-const fileText=picked.length
- ? `\n\n📎 I get ${picked.length} document(s) to send:\n`+picked.map(f=>'• '+f.name).join('\n')+`\nI go attach am for this chat now.`
- : '';
-const t=`Hello JB Computer, I’m ${$('n').value}. Service: ${$('v').value}. ${$('d').value}${fileText}`;
+const t=`Hello JB Computer, I’m ${$('n').value}. Service: ${$('v').value}. ${$('d').value}`;
+
+if(picked.length && navigator.canShare && navigator.canShare({files:picked})){
+  try{
+    await navigator.share({files:picked,title:'JB Computer document',text:t});
+    $('msg').textContent='Choose WhatsApp, then select JB Computer to send your document.';
+    return;
+  }catch(err){
+    if(err.name==='AbortError')return;
+  }
+}
 window.open('https://wa.me/'+PHONE+'?text='+encodeURIComponent(t),'_blank','noopener');
 $('msg').textContent=picked.length
- ? 'Opening WhatsApp. Press send, then tap 📎 attach your document(s) there.'
+ ? 'Opening WhatsApp. Press send, then tap 📎 attach your document there.'
  : 'Opening WhatsApp. Press send there to place your request.';
 };
 </script>
