@@ -13,6 +13,13 @@
 <title>JB Computer</title>
 <meta name="claude:search" content="Website for JB Computer, a computer cafe offering printing, photocopying, graphic design, repairs, accessories and device sales. Visitors browse services and send a job request by WhatsApp. Bright print-shop colours.">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&display=swap" rel="stylesheet">
+  .upload{border:2px dashed var(--line);border-radius:10px;padding:22px;text-align:center;cursor:pointer;margin-bottom:14px;transition:.25s}
+.upload:hover,.upload.drag{border-color:var(--a);background:var(--soft)}
+.upload b{display:block;font-size:1.05rem}
+.upload small{color:var(--mute)}
+#fileList{list-style:none;padding:0;margin:0 0 14px}
+#fileList li{display:flex;justify-content:space-between;gap:10px;border:1px solid var(--line);border-radius:8px;padding:10px 12px;margin-top:8px;font-size:.92rem}
+#fileList button{background:none;border:0;color:#d33;font-weight:700;cursor:pointer}
 <style>
 :root{--bg:#fff;--soft:#f4f6f8;--ink:#14213d;--mute:#55607a;--line:#dde2ea;--a:#1d4ed8;box-sizing:border-box;color-scheme:light;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
 @media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#0e1525;--soft:#141d31;--ink:#eef1f7;--mute:#a9b3c9;--line:#27324b;--a:#6d93ff;color-scheme:dark}}
@@ -105,6 +112,14 @@ details{border-top:1px solid var(--line);padding:14px 0;max-width:720px}summary{
 <label>Your name<input id="n" required></label>
 <label>Service<select id="v"></select></label>
 <label>Details<textarea id="d" rows="4" required placeholder="e.g. 20 colour copies, ready by 4pm"></textarea></label>
+  <label>Upload your document(s)</label>
+<div class="upload" id="drop">
+  <b>📎 Tap to upload document</b>
+  <small>PDF, Word, Excel, PowerPoint or photo • You fit select plenty</small>
+</div>
+<input type="file" id="files" multiple hidden
+ accept=".pdf,.doc,.docx,.xls,.xlsx,.ppt,.pptx,.txt,.jpg,.jpeg,.png,.webp">
+<ul id="fileList"></ul>
 <button class="btn">Send on WhatsApp</button>
 <p id="msg" role="status"></p>
 </form></section>
@@ -145,12 +160,37 @@ document.addEventListener('animationend',e=>{if(e.animationName==='rise')e.targe
 document.querySelectorAll('.row figure').forEach(g=>{g.tabIndex=0;const o=()=>{const a=g.firstChild,b=$('big').firstChild;b.src=a.src;b.alt=a.alt;$('big').showModal()};g.onclick=o;g.onkeydown=e=>{if(e.key==='Enter')o()}});
 $('big').onclick=()=>$('big').close();
 $('ph').textContent=PHONE?'+'+PHONE:'add your number here';
+let picked=[];
+const drop=$('drop'),fileInput=$('files'),fileList=$('fileList');
+drop.onclick=()=>fileInput.click();
+drop.ondragover=e=>{e.preventDefault();drop.classList.add('drag')};
+drop.ondragleave=()=>drop.classList.remove('drag');
+drop.ondrop=e=>{e.preventDefault();drop.classList.remove('drag');addFiles(e.dataTransfer.files)};
+fileInput.onchange=()=>{addFiles(fileInput.files);fileInput.value=''};
+function addFiles(fs){
+  [...fs].forEach(f=>{
+    if(f.size>25*1024*1024){alert(f.name+' too big (max 25MB)');return}
+    if(!picked.some(p=>p.name===f.name&&p.size===f.size))picked.push(f);
+  });
+  drawFiles();
+}
+function drawFiles(){
+  fileList.innerHTML=picked.map((f,i)=>
+   `<li><span>📄 ${f.name} <small>(${(f.size/1024/1024).toFixed(2)} MB)</small></span>
+    <button type="button" onclick="removeFile(${i})">✕</button></li>`).join('');
+}
+function removeFile(i){picked.splice(i,1);drawFiles()}
 $('f').onsubmit=e=>{
 e.preventDefault();
 if(!PHONE){$('msg').textContent='Online orders aren’t connected yet. Please visit the shop.';return}
-const t=`Hello JB Computer, I’m ${$('n').value}. Service: ${$('v').value}. ${$('d').value}`;
+const fileText=picked.length
+ ? `\n\n📎 I get ${picked.length} document(s) to send:\n`+picked.map(f=>'• '+f.name).join('\n')+`\nI go attach am for this chat now.`
+ : '';
+const t=`Hello JB Computer, I’m ${$('n').value}. Service: ${$('v').value}. ${$('d').value}${fileText}`;
 window.open('https://wa.me/'+PHONE+'?text='+encodeURIComponent(t),'_blank','noopener');
-$('msg').textContent='Opening WhatsApp. Press send there to place your request.';
+$('msg').textContent=picked.length
+ ? 'Opening WhatsApp. Press send, then tap 📎 attach your document(s) there.'
+ : 'Opening WhatsApp. Press send there to place your request.';
 };
 </script>
 </body>
