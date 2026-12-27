@@ -13,13 +13,6 @@
 <title>JB Computer</title>
 <meta name="claude:search" content="Website for JB Computer, a computer cafe offering printing, photocopying, graphic design, repairs, accessories and device sales. Visitors browse services and send a job request by WhatsApp. Bright print-shop colours.">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&display=swap" rel="stylesheet">
-  .upload{border:2px dashed var(--line);border-radius:10px;padding:22px;text-align:center;cursor:pointer;margin-bottom:14px;transition:.25s}
-.upload:hover,.upload.drag{border-color:var(--a);background:var(--soft)}
-.upload b{display:block;font-size:1.05rem}
-.upload small{color:var(--mute)}
-#fileList{list-style:none;padding:0;margin:0 0 14px}
-#fileList li{display:flex;justify-content:space-between;gap:10px;border:1px solid var(--line);border-radius:8px;padding:10px 12px;margin-top:8px;font-size:.92rem}
-#fileList button{background:none;border:0;color:#d33;font-weight:700;cursor:pointer}
 <style>
 :root{--bg:#fff;--soft:#f4f6f8;--ink:#14213d;--mute:#55607a;--line:#dde2ea;--a:#1d4ed8;box-sizing:border-box;color-scheme:light;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
 @media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#0e1525;--soft:#141d31;--ink:#eef1f7;--mute:#a9b3c9;--line:#27324b;--a:#6d93ff;color-scheme:dark}}
@@ -81,6 +74,15 @@ html{background:var(--bg)}body{background:transparent;overflow-x:hidden}
 @keyframes tick{to{transform:translateX(-50%)}}
 @media(prefers-reduced-motion:reduce){.rot span:first-child{opacity:1}}
 details{border-top:1px solid var(--line);padding:14px 0;max-width:720px}summary{font-weight:600;cursor:pointer}details p{color:var(--mute);margin-top:8px}footer a{color:var(--a)}footer p{margin-bottom:12px}
+  details p{color:var(--mute);margin-top:8px}footer a{color:var(--a)}footer p{margin-bottom:12px}
+.upload{border:2px dashed var(--line);border-radius:10px;padding:22px;text-align:center;cursor:pointer;margin-bottom:14px;transition:.25s}
+.upload:hover,.upload.drag{border-color:var(--a);background:var(--soft)}
+.upload b{display:block;font-size:1.05rem}
+.upload small{color:var(--mute)}
+#fileList{list-style:none;padding:0;margin:0 0 14px}
+#fileList li{display:flex;justify-content:space-between;gap:10px;border:1px solid var(--line);border-radius:8px;padding:10px 12px;margin-top:8px;font-size:.92rem}
+#fileList button{background:none;border:0;color:#d33;font-weight:700;cursor:pointer}
+</style>
 </style>
 </head>
 <body>
